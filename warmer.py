@@ -3,7 +3,6 @@ import copy
 import ipaddress
 import json
 import math
-import os
 import threading
 import time
 import urllib.request
@@ -96,9 +95,8 @@ def payload(request):
     return out
 
 
-def send(base_url, body, timeout):
-    # This plugin only reads its own explicitly provisioned credential.
-    token = os.environ.get("HERMES_SESSION_WARMER_API_KEY", "")
+def send(base_url, body, timeout, *, token=""):
+    # The SDK entry point supplies the declared profile-scoped credential.
     headers = {"Content-Type": "application/json"}
     if token:
         headers["Authorization"] = "Bearer " + token
